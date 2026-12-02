@@ -1,0 +1,351 @@
+if game.PlaceId == 2753915549 then
+    W1 = true
+elseif game.PlaceId == 4442272183 then
+    W2 = true
+elseif game.PlaceId == 7449423635 then
+    W3 = true
+end
+local NameHub = "Zen Hub"
+local avatar = "https://media.discordapp.net/attachments/1191417841157689426/1191692762672803870/ZenHub.png?ex=65f96bdf&is=65e6f6df&hm=944e2f3e35798b1a59598736d940c36dd3682d68a57d3ce81ae1e804f3b5d6de&format=webp&quality=lossless&width=441&height=441&"
+-- getgenv(). Url Webhook 
+getgenv().WebhookMirageIsland = "https://discord.com/api/webhooks/1192098702421143682/wHF-PTFX2pHksRpCDz_YOlxZKh4mtPL413OlmFaC-DsAV0sEt1DA5uYfIWUi2Vu-CJOW" -- url mirage island webhook
+getgenv().WebhookFullMoon = "https://discord.com/api/webhooks/1192098284525854760/CL0jUG1Pv7JWnj4Lyj5LmBzs0DitpUx17W7YWCnitfzyaMN_i5273g0GZvM_go-xbXZc" -- Url Full Moon Webhook
+getgenv().KitsuneIslandWebhook = "https://discord.com/api/webhooks/1192099417759678535/7Y9aVzGk1DA1zEk6Dp-4rq-Er733yR-stPuf-FNyb0RiAsv6S42QL0DDGcXfoxEWP4fx" -- Url Kitsune Webhook
+getgenv().FruitSpawned = "https://discord.com/api/webhooks/1214957295855992914/tQMLUBEUM8CTmk6kK6H7_Ray71jOHiHizyfKlYCRJ0aD4-wyY05rlNi_VgW1QyXIYdrn" -- Url Fruit Spawned Webhook
+getgenv().BossSpawned = "https://discord.com/api/webhooks/1214957596860096592/UDfhSpl5uuEId3BnymSeQBW8vbAJ64GztiBxzkdfVMun8A2ohGIgd7yMH5-Qof4Xpnfe" -- Url Boss Spawned webhook 
+if W3 then
+if game.Workspace._WorldOrigin.Locations:FindFirstChild('Mirage Island') then
+    for i, v in pairs(game.Players:GetPlayers()) do
+        PlayersMin = i
+    end
+    if game.Workspace._WorldOrigin.Locations:FindFirstChild('Mirage Island') then
+        MirageMessage = '```🟢```'
+    else
+        MirageMessage = '```❌```'
+    end
+    JoinServer = 'game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,' ..
+        '\'' .. tostring(game.JobId) .. '\'' .. ')'
+	local url = getgenv().WebhookMirageIsland                                                                                                                
+    local data = {
+        ["username"] = NameHub,                                                                                                                                                                                                           
+        ['content'] = '',--'<@&1159482607738830928>',                                                                                                                                                                                            
+        ["avatar_url"] = avatar,
+        ["embeds"] = {
+            {
+                ["description"] = "**__Mirage Webhook__**",
+                ["color"] = tonumber(0x0000FF), -- color id		#
+                ["type"] = "rich",
+                ["fields"] = {
+                    {
+                        ["name"] = "[👥] Players Active",
+                        ["value"] = '```' .. tostring(PlayersMin) .. '/12```'
+                    },
+                    {
+                        ["name"] = "[📃] JobID",
+                        ["value"] = '```' .. tostring(game.JobId) .. '```'
+                    },
+                    {
+                        ["name"] = "[📁] Join Server",
+                        ["value"] = '```' .. JoinServer .. '```',
+                    },
+                    {
+                        ["name"] = "[🌴] Mirage Check",
+                        ["value"] = MirageMessage,
+                        ["inline"] = true
+                    }
+                },
+                ["footer"] = {
+                    ["text"] = "Zen Hub | Webhook", 
+                },
+                ["timestamp"] = DateTime.now():ToIsoDate(),
+            }
+        },
+    }
+    request = http_request or request or HttpPost or syn.request
+    request({ Url = url, Body = game:GetService("HttpService"):JSONEncode(data), Method = "POST", Headers = { ["content-type"] = "application/json" } })
+    end
+end
+    
+local MoonCheck = {['2'] = "http://www.roblox.com/asset/?id=9709149431", ['1'] = "http://www.roblox.com/asset/?id=9709149052",};
+if W3 then
+for i, v in pairs(MoonCheck) do
+    if  game:GetService("Lighting").Sky.MoonTextureId == tonumber(i) or game:GetService("Lighting").Sky.MoonTextureId == v then
+        local Moon = {
+            ['8'] = "http://www.roblox.com/asset/?id=9709149431", -- 🌕
+            ['7'] = "http://www.roblox.com/asset/?id=9709149052", -- 🌖
+            ['6'] = "http://www.roblox.com/asset/?id=9709143733", -- 🌗
+            ['5'] = "http://www.roblox.com/asset/?id=9709150401", -- 🌘
+            ['4'] = "http://www.roblox.com/asset/?id=9709135895",  -- 🌑
+            ['3'] = "http://www.roblox.com/asset/?id=9709139597", -- 🌒
+            ['2'] = "http://www.roblox.com/asset/?id=9709150086", -- 🌓
+            ['1'] = "http://www.roblox.com/asset/?id=9709149680", -- 🌔
+        };
+        
+        for i, v in pairs(Moon) do
+            if game:GetService("Lighting").Sky.MoonTextureId == v then
+                MoonPercent = i / 8 * 100
+            end
+        end
+        
+        for i, v in pairs(game.Players:GetPlayers()) do
+            PlayersMin = i
+        end
+        
+        if game:GetService("Lighting").Sky.MoonTextureId == Moon['1'] then
+            MoonIcon = '🌔'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['2'] then
+            MoonIcon = '🌓'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['3'] then
+            MoonIcon = '🌒'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['4'] then
+            MoonIcon = '🌑'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['5'] then
+            MoonIcon = '🌘'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['6'] then
+            MoonIcon = '🌘'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['7'] then
+            MoonIcon = '🌖'
+        elseif game:GetService("Lighting").Sky.MoonTextureId == Moon['8'] then
+            MoonIcon = '🌕'
+        end
+        MoonMessage = '```' .. tostring(MoonPercent .. '%' .. ' : ' .. MoonIcon) .. '```'
+        JoinServer = 'game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,' ..
+            '\'' .. tostring(game.JobId) .. '\'' .. ')'
+        
+        local url = getgenv().WebhookFullMoon
+        local data = {
+            ["username"] = NameHub,                                                                                                                                                                                                          
+            ['content'] = '',--'<@&1159482607738830928>',                                                                                                                                                                                             
+            ["avatar_url"] = avatar, 
+            ["embeds"] = {
+                {
+                    ["description"] = "**__Moon__**",
+                    ["color"] = tonumber(0x0000FF), 
+                    ["type"] = "rich",
+                    ["fields"] = {
+                        {
+                            ["name"] = "[👥] Players Active",
+                            ["value"] = '```' .. tostring(PlayersMin) .. '/12```'
+                        },
+                        {
+                            ["name"] = "[📃] JobID",
+                            ["value"] = '```' .. tostring(game.JobId) .. '```'
+                        },
+                        {
+                            ["name"] = "[📁] Join Server",
+                            ["value"] = '```' .. JoinServer .. '```',
+                        },
+                        {
+                            ["name"] = "[🕑] Moon Check",
+                            ["value"] = MoonMessage,
+                            ["inline"] = true
+                        },
+                        
+                    },
+                    ["footer"] = {
+                        ["text"] = "Zen Hub | Webhook", 
+                    },
+                    ["timestamp"] = DateTime.now():ToIsoDate(),
+                }
+            },
+        }
+        request = http_request or request or HttpPost or syn.request
+        request({ Url = url, Body = game:GetService("HttpService"):JSONEncode(data), Method = "POST", Headers = { ["content-type"] = "application/json" } })
+        end
+    end
+end
+if W3 then 
+if game.Workspace._WorldOrigin.Locations:FindFirstChild('Kitsune Island') then
+    for i, v in pairs(game.Players:GetPlayers()) do
+        PlayersMin = i 
+    end
+    if game.Workspace._WorldOrigin.Locations:FindFirstChild('Kitsune Island') then
+        KitsuneMassasge = '```🟢```'
+    else
+        KitsuneMassasge = '```❌```'
+    end
+    
+    JoinServer = 'game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,' ..
+        '\'' .. tostring(game.JobId) .. '\'' .. ')'
+    
+
+    local url = getgenv().KitsuneIslandWebhook                                                                                                              
+    local data = {
+        ["username"] = NameHub,                                                                                                                                                                                                           
+        ['content'] = '',--'<@&1159482607738830928>',                                                                                                                                                                                            
+        ["avatar_url"] = avatar, 
+        ["embeds"] = {
+            {
+                ["description"] = "**__Kitsune Webhook__**",
+                ["color"] = tonumber(0x0000FF), -- color id		#
+                ["type"] = "rich",
+                ["fields"] = {
+                    {
+                        ["name"] = "[👥] Players Active",
+                        ["value"] = '```' .. tostring(PlayersMin) .. '/12```'
+                    },
+                    {
+                        ["name"] = "[📃] JobID",
+                        ["value"] = '```' .. tostring(game.JobId) .. '```'
+                    },
+                    {
+                        ["name"] = "[📁] Join Server",
+                        ["value"] = '```' .. JoinServer .. '```',
+                    },
+                    {
+                        ["name"] = "[🦊] Kitsune Check",
+                        ["value"] = KitsuneMassasge,
+                        ["inline"] = true
+                    }
+                },
+                ["footer"] = {
+                    ["text"] = "Zen Hub | Webhook", 
+                },
+                ["timestamp"] = DateTime.now():ToIsoDate(),
+            }
+        },
+    }
+    request = http_request or request or HttpPost or syn.request
+    request({ Url = url, Body = game:GetService("HttpService"):JSONEncode(data), Method = "POST", Headers = { ["content-type"] = "application/json" } })
+    end
+end
+for i,v in pairs(game:GetService("Workspace"):GetChildren()) do
+    if  v:IsA("Tool") and string.find(v.Name,"Fruit") then        
+        if game.PlaceId == 2753915549 then
+            WorldCheck = "World: 1"
+        elseif game.PlaceId == 4442272183 then
+            WorldCheck = "World: 2"
+        elseif game.PlaceId == 7449423635 then
+            WorldCheck = "World: 3"
+        end
+        for i, v in pairs(game.Players:GetPlayers()) do
+            PlayersMin = i
+        end
+        
+        for i,v in pairs(game:GetService("Workspace"):GetChildren()) do
+            if v:IsA("Tool") and string.find(v.Name,"Fruit") then 
+               NameFruit = v
+            end
+        end
+
+        JoinServer = 'game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,' ..
+            '\'' .. tostring(game.JobId) .. '\'' .. ')'
+        
+        local url = getgenv().FruitSpawned
+        local data = {
+            ["username"] = NameHub,                                                                                                                                                                                                          
+            ['content'] = '',--'<@&1159482607738830928>',                                                                                                                                                                                             
+            ["avatar_url"] =avatar, 
+            ["embeds"] = {
+                {
+                    ["description"] = "**__Fruit Spawned__**",
+                    ["color"] = tonumber(0x0000FF), 
+                    ["type"] = "rich",
+                    ["fields"] = {
+                        {
+                            ["name"] = "[👥] Players Active",
+                            ["value"] = '```' .. tostring(PlayersMin) .. '/12```'
+                        },
+                        {
+                            ["name"] = "[📃] JobID",
+                            ["value"] = '```' .. tostring(game.JobId) .. '```'
+                        },
+                        {
+                            ["name"] = "[📁] Join Server",
+                            ["value"] = '```' .. JoinServer .. '```',
+                        },
+                        {
+                            ["name"] = "[🌎] World",
+                            ["value"] = '```' .. tostring(WorldCheck) .. '```'
+                        },
+                        {
+                            ["name"] = "[🍈] Fruit Spawned ",
+                            ["value"] = '```' .. tostring(NameFruit) .. '```',
+                            ["inline"] = true
+                        },
+                        
+                    },
+                    ["footer"] = {
+                        ["text"] = "Zen Hub | Webhook", 
+                    },
+                    ["timestamp"] = DateTime.now():ToIsoDate(),
+                }
+            },
+        }
+        request = http_request or request or HttpPost or syn.request
+        request({ Url = url, Body = game:GetService("HttpService"):JSONEncode(data), Method = "POST", Headers = { ["content-type"] = "application/json" } })
+    end
+end
+
+local bossNames = {"Cyborg", "The Gorilla King", "Wysper", "Thunder God", "Mob Leader", "Bobby", "Saber Expert","Warden", "Chief Warden", "Swan", "Magma Admiral", "Fishman Lord", "Wysper", "Ice Admiral","Diamond", "Jeremy", "Fajita", "Don Swan", "Smoke Admiral", "Awakened Ice Admiral","Tide Keeper", "Darkbeard", "Stone", "Island Empress", "Kilo Admiral", "Captain Elephant","Beautiful Pirate", "Longma", "Cake Queen", "Greybeard", "Order", "Cursed Captain", "Soul Reaper","Rip indra", "Mihawk Boss", "Cake Prince", "Dough King", "Cursed Skeleton Boss"}
+for _, bossName in ipairs(bossNames) do
+if game.PlaceId == 2753915549 then
+    WorldCheck = "World: 1"
+elseif game.PlaceId == 4442272183 then
+    WorldCheck = "World: 2"
+elseif game.PlaceId == 7449423635 then
+    WorldCheck = "World: 3"
+end
+local MBoss = {}
+for _, v in pairs(game.ReplicatedStorage:GetChildren()) do
+    for _, bossName in ipairs(bossNames) do
+        if string.find(v.Name, bossName) then
+            table.insert(MBoss, v.Name)
+            break  
+        end
+    end
+end
+for i, v in pairs(game.Players:GetPlayers()) do
+    PlayersMin = i
+end
+JoinServer = 'game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,' ..
+'\'' .. tostring(game.JobId) .. '\'' .. ')'
+
+
+local MBSBoss = table.concat(MBoss, ", ")  
+local url = getgenv().BossSpawned
+local data = {
+    ["username"] = NameHub,
+    ['content'] = '',
+    ["avatar_url"] = avatar, 
+    ["embeds"] = {
+        {
+            ["description"] = "**__Boss Spawned__**",
+            ["color"] = tonumber(0x0000FF), 
+            ["type"] = "rich",
+            ["fields"] = {
+                {
+                    ["name"] = "[👥] Players Active",
+                    ["value"] = '```' .. tostring(PlayersMin) .. '/12```'
+                },
+                {
+                    ["name"] = "[📃] JobID",
+                    ["value"] = '```' .. tostring(game.JobId) .. '```'
+                },
+                {
+                    ["name"] = "[📁] Join Server",
+                    ["value"] = '```' .. tostring(JoinServer) .. '```',
+                },
+                {
+                    ["name"] = "[🌎] World",
+                    ["value"] = '```' .. tostring(WorldCheck) .. '```'
+                },
+                {
+                    ["name"] = "[👹] Boss Check",
+                    ["value"] = '```' .. tostring(MBSBoss) .. '```',
+                    ["inline"] = true
+                },
+                
+            },
+            ["footer"] = {
+                ["text"] = "Zen Hub | Webhook", 
+            },
+            ["timestamp"] = DateTime.now():ToIsoDate(),
+        }
+    },
+}
+
+request = http_request or request or HttpPost or syn.request
+request({ Url = url, Body = game:GetService("HttpService"):JSONEncode(data), Method = "POST", Headers = { ["content-type"] = "application/json" } })
+break
+end
