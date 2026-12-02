@@ -8,11 +8,11 @@ end
 local NameHub = "Zen Hub"
 local avatar = "https://media.discordapp.net/attachments/1191417841157689426/1191692762672803870/ZenHub.png?ex=65f96bdf&is=65e6f6df&hm=944e2f3e35798b1a59598736d940c36dd3682d68a57d3ce81ae1e804f3b5d6de&format=webp&quality=lossless&width=441&height=441&"
 -- getgenv(). Url Webhook 
-getgenv().WebhookMirageIsland = "https://discord.com/api/webhooks/1192098702421143682/wHF-PTFX2pHksRpCDz_YOlxZKh4mtPL413OlmFaC-DsAV0sEt1DA5uYfIWUi2Vu-CJOW" -- url mirage island webhook
-getgenv().WebhookFullMoon = "https://discord.com/api/webhooks/1192098284525854760/CL0jUG1Pv7JWnj4Lyj5LmBzs0DitpUx17W7YWCnitfzyaMN_i5273g0GZvM_go-xbXZc" -- Url Full Moon Webhook
+getgenv().WebhookMirageIsland = "https://discord.com/api/webhooks/1577602975512272967/pA_WZmbY241qiE1v1JM5rbyftz9i1rDvPjYNDV7G_OkovAnj6yRWbCDZrO7d8RPjz6Dz" -- url mirage island webhook
+getgenv().WebhookFullMoon = "https://discord.com/api/webhooks/1577602775842562159/sqPaI6T3ZVbEwYjYJ1Eq5cWh2SVE0KV0Q2X0jMzXKb8Hgy6mnhfvZgl_ZCsbZvBNg0u5" -- Url Full Moon Webhook
 getgenv().KitsuneIslandWebhook = "https://discord.com/api/webhooks/1577603227476697178/wD7-rvKbNENK1CyA5bQ-NUbu9Js8XG-81GkN-X4lpnt7UoztM0Mj_afvBjq6ntyxBN1X" -- Url Kitsune Webhook
 getgenv().FruitSpawned = "https://discord.com/api/webhooks/1577603284246462565/SzdssRlqygScHN8ym_zyF06C_CRxMIw7SgZ0CjGmdM8dz-m6VKN3wjKezPbrlfPQrjvc" -- Url Fruit Spawned Webhook
-getgenv().BossSpawned = "https://discord.com/api/webhooks/1214957596860096592/UDfhSpl5uuEId3BnymSeQBW8vbAJ64GztiBxzkdfVMun8A2ohGIgd7yMH5-Qof4Xpnfe" -- Url Boss Spawned webhook 
+getgenv().BossSpawned = "https://discord.com/api/webhooks/1577602858298376272/YXX6RJDaR8jQUVdI6z0fcHPMLxeUtSKiDWRHVgxKPysRS6mlHMQMT7FtkBrW9-WOjn4s" -- Url Boss Spawned webhook 
 if W3 then
 if game.Workspace._WorldOrigin.Locations:FindFirstChild('Mirage Island') then
     for i, v in pairs(game.Players:GetPlayers()) do
